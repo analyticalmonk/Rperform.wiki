@@ -1,5 +1,4 @@
-# Plotting metrics with Rperform
-------------------------------
+-------------------------------------
 
 Note: _The visualization/plotting functionalities of Rperform will be improved and expanded upon over the next few weeks. Keep checking back to stay updated._
 
