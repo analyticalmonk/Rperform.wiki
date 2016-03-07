@@ -20,7 +20,7 @@ _Go straight to the examples if you want to skip the theoretical details. Howeve
 Before diving into the specific functions, one bit of information might be helpful. The parameter key to using the functions effectively is _metric_. There are four options the metric parameter in any function of this class will accept:
 * time - Deals with and plots the runtime metric for all the tests contained in testfile as well as for the file itself. All the tests contained within a single testfile (as in the case of testthat blocks) are plotted as a single plot.
 * memory - Deals with and plots the memory metrics (swap memory and memory leaked during execution) for all the tests contained in testfile as well as the file itself. All the tests contained within a single testfile (as in the case of testthat blocks) are plotted as a single plot.
-* memtime - Deals with and plots both the metrics mentioned before. However, it deals with them separately and plots as if the function in question was called twice, each time with one of the parameters. 
+* memtime - Deals with and plots both the metrics mentioned before. However, it deals with them separately and plots as if the function in question was called twice, each time with one of the parameters.
 * testMetrics - This function plots both the parameters on a single plot for each test contained in a single testfile. Each test file as a whole also gets a single plot. _For example_, let's assume that a testfile in question contains two testthat blocks. Then for that particular testfile, three plots will be generated with each plot containing information about three metrics (two memory metrics and one runtime).
 
 ***
@@ -37,7 +37,7 @@ Before diving into the specific functions, one bit of information might be helpf
     Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "time", num_commits = 10, save_data = F, save_plots = F)
 
 _*Setting save_plots to TRUE will result in the generated plots being stored in the 'Rperform_Data' directory in the root of the repo rather than being printed on the screen. Similary setting save_data to TRUE will result in the data-frame containing the metrics information being stored in the 'Rperform_Data' directory the root of the repo._
-    
+
 [[images/stringr_plottime.jpeg]]
 
     Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "memory", num_commits = 10, save_data = F, save_plots = F)
@@ -46,11 +46,11 @@ _*Setting save_plots to TRUE will result in the generated plots being stored in 
 
     Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "testMetrics", num_commits = 5, save_data = F, save_plots = T)
 
-[[images/stringr_plottestMetrics1.jpeg]]
+[[images/stringr_plottestMetrics1.png]]
 
-[[images/stringr_plottestMetrics2.jpeg]]
+[[images/stringr_plottestMetrics2.png]]
 
-[[images/stringr_plottestMetrics3.jpeg]]
+[[images/stringr_plottestMetrics3.png]]
 
 
 -> The next two functions in this category provide the same functionality as `plot_metrics()` but for the entire directory of test files rather than just a single one. They are: `plot_directory()` and `plot_webpage()`.
