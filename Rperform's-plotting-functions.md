@@ -27,11 +27,26 @@ Before diving into the specific functions, one bit of information might be helpf
 
 ### Examples
 
-The most basic function of this class is the `plot_metrics()` function. We will use the package [stringr](https://github.com/hadley/stringr) for demonstration purposes.
+-> The most basic function of this class is the `plot_metrics()` function. We will use the package [stringr](https://github.com/hadley/stringr) for demonstration purposes.
 
     ## Warning: Always set the current directory to be the root directory of the package you intend to test.
 
     setwd("path/to/stringr")
+
     library(Rperform)
     Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "time", num_commits = 10, save_data = F, save_plots = F)
+
+_*Setting save_plots to TRUE will result in the generated plots being stored in the 'Rperform_Data' directory in the root of the repo rather than being printed on the screen. Similary setting save_data to TRUE will result in the data-frame containing the metrics information being stored in the 'Rperform_Data' directory the root of the repo._
     
+[[images/stringr_plottime.jpeg]]
+
+    Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "memory", num_commits = 10, save_data = F, save_plots = F)
+
+[[images/stringr_plotmemory.jpeg]]
+
+    Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "testMetrics", num_commits = 5, save_data = F, save_plots = F)
+
+[[images/stringr_plottestMetrics.jpeg]]
+
+
+-> The next two functions in this category provide the same functionality as `plot_metrics()` but for the entire directory of test files rather than just a single one. They are: `plot_directory()` and `plot_webpage()`.
