@@ -1,2 +1,37 @@
-Plotting metrics with Rperform
+# Plotting metrics with Rperform
 ------------------------------
+
+Note: _The visualization/plotting functionalities of Rperform will be improved and expanded upon over the next few weeks. Keep checking back to stay updated._
+
+---------------------------------------
+
+**Rperform** currently has two class of functions for plotting package metrics. They respectively deal with:
+* Commits on a single branch
+* Commits across two branches
+
+The plotting functions, like most of the other Rperform functions, are designed to work in harmony with [hadley](https://github.com/hadley)'s [testthat](https://github.com/hadley/testthat) package. However, they will work fine with the packages not employing testthat as well. Read on for further explanation.
+
+## Commits on a single branch
+
+_Go straight to the examples if you want to skip the theoretical details. However, going through the below detail would be helpful towards grasping the plotting functions completely._
+
+***
+
+Before diving into the specific functions, one bit of information might be helpful. The parameter key to using the functions effectively is _metric_. There are four options the metric parameter in any function of this class will accept:
+* time - Deals with and plots the runtime metric for all the tests contained in testfile as well as for the file itself. All the tests contained within a single testfile (as in the case of testthat blocks) are plotted as a single plot.
+* memory - Deals with and plots the memory metrics (swap memory and memory leaked during execution) for all the tests contained in testfile as well as the file itself. All the tests contained within a single testfile (as in the case of testthat blocks) are plotted as a single plot.
+* memtime - Deals with and plots both the metrics mentioned before. However, it deals with them separately and plots as if the function in question was called twice, each time with one of the parameters. 
+* testMetrics - This function plots both the parameters on a single plot for each test contained in a single testfile. Each test file as a whole also gets a single plot. _For example_, let's assume that a testfile in question contains two testthat blocks. Then for that particular testfile, three plots will be generated with each plot containing information about three metrics (two memory metrics and one runtime).
+
+***
+
+### Examples
+
+The most basic function of this class is the `plot_metrics()` function. We will use the package [stringr](https://github.com/hadley/stringr) for demonstration purposes.
+
+    ## Warning: Always set the current directory to be the root directory of the package you intend to test.
+
+    setwd("path/to/stringr")
+    library(Rperform)
+    Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "time", num_commits = 10, save_data = F, save_plots = F)
+    
