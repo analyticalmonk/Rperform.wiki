@@ -44,9 +44,13 @@ _*Setting save_plots to TRUE will result in the generated plots being stored in 
 
 [[images/stringr_plotmemory.jpeg]]
 
-    Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "testMetrics", num_commits = 5, save_data = F, save_plots = F)
+    Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "testMetrics", num_commits = 5, save_data = F, save_plots = T)
 
-[[images/stringr_plottestMetrics.jpeg]]
+[[images/stringr_plottestMetrics1.jpeg]]
+
+[[images/stringr_plottestMetrics2.jpeg]]
+
+[[images/stringr_plottestMetrics3.jpeg]]
 
 
 -> The next two functions in this category provide the same functionality as `plot_metrics()` but for the entire directory of test files rather than just a single one. They are: `plot_directory()` and `plot_webpage()`.
