@@ -17,13 +17,13 @@ After installing, navigate to your git repo for the project you want to enable a
 ```travis login```  
 ```travis encrypt GH_TOKEN="yourgithubtoken"```
 
-This will generate output that should be copied to your .travis.yml file in a subsequent step. We will refer to this output as _yoursecurestring_. Essentially we have created an environment variable GH_TOKEN with your actual GitHub token, that is encrypted on the travis-ci servers. So this way you don't expose your actual GitHub token to anyone who looks at your .travis.yml file. 
+This will generate output that should be copied to your .travis.yml file in a subsequent step. We will refer to this output as _yoursecurestring_. Essentially we have created an environment variable GH_TOKEN with your actual GitHub token, that is encrypted on the travis-ci servers. So this way you don't expose your actual GitHub token to anyone who looks at your .travis.yml file.
 
 ### Bash script for pushing from travis
 
 We also need a bash script that will actually push the content for us. A sample script can be found at the given link: [Sample push_gh_pages.sh](https://github.com/da-ta-vinci21/Rperform/blob/master/sample_push_gh_pages.sh)  
 Copy the content of the script and save it in your repository under the name: _.push_gh_pages.sh_  
-You are required to make some minor edits in the script to make it work: 
+You are required to make some minor edits in the script to make it work:
 - In the two lines beginning with ```git clone...```, replace ```"{your_repo_here}"``` with the address of your git repository. For example, if it were to be tested with the animint package, the lines would look something like this:  
 ```git clone --quiet --branch=gh-pages https://${GH_TOKEN}@github.com/tdhock/animint  gh-pages > /dev/null```  
 ```git clone --quiet --branch=master https://${GH_TOKEN}@github.com/tdhock/animint  master > /dev/null```  
@@ -54,3 +54,7 @@ A sample travis.yml file can be found at: [Sample travis file](https://github.co
 
 After performing the above steps, you are good to go. Push a commit and subsequently obtain the Rperform results (in case of a successful build) on your repo's github page.
 
+### References
+
+* http://sleepycoders.blogspot.ca/2013/03/sharing-travis-ci-generated-files.html
+* http://rmflight.github.io/posts/2014/11/travis_ci_gh_pages.html
