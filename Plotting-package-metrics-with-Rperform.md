@@ -41,11 +41,11 @@ _*Setting save_plots to TRUE will result in the generated plots being stored in 
 
 [[images/stringr_plottime.jpeg]]
 
-    Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "memory", num_commits = 10, save_data = F, save_plots = F)
+    Rperform::plot_metrics(test_path = "tests/testthat/test-dup.r", metric = "memory", num_commits = 5, save_data = F, save_plots = F)
 
 [[images/stringr_plotmemory.jpeg]]
 
-    Rperform::plot_metrics(test_path = "tests/testthat/test-extract.r", metric = "testMetrics", num_commits = 5, save_data = F, save_plots = T)
+    Rperform::plot_metrics(test_path = "tests/testthat/test-dup.r", metric = "testMetrics", num_commits = 5, save_data = F, save_plots = T)
 
 [[images/stringr_plottestMetrics1.png]]
 
