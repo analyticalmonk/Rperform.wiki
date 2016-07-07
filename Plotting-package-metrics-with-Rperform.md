@@ -81,6 +81,8 @@ _Usage_
 
 **Note 2:** _The commit on the left-hand side (LHS) of the vertical line in the below plots is the latest commit from the branch provided as the parameter, 'branch2'. The right-hand side (RHS) contains the commits from the branch provided as the parameter, 'branch1'. The commits on the RHS run from branch1's latest commit until the first commit common to 'branch2'. This will be helpful in cases when the developer wants to merge one branch (branch1) into another (branch2). That's why the default value of branch2 is 'master'._
 
+[[images/compare_branches.jpg]]
+
 -> The `plot_branchmetrics()` function can be used to compare performance across two branches (keeping in mind the details from Note 2).
   
     ## Warning: Always set the current directory to be the root directory of the package you intend to test.
