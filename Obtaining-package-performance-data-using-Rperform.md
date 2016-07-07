@@ -1,8 +1,8 @@
 ***
 
 **Rperform** provides functions which can be used to obtain data containing information about a package's performance. Currently, there are two classes of functions which return performance data. They respectively deal with:
-* [Commits on a single branch]()
-* [Commits across two branches]()
+* [Commits on a single branch](https://github.com/analyticalmonk/Rperform/wiki/Obtaining-package-performance-data-using-Rperform#commits-on-a-single-branch)
+* [Commits across two branches](https://github.com/analyticalmonk/Rperform/wiki/Obtaining-package-performance-data-using-Rperform#commits-across-two-branches)
 
 These functions, like most of the other Rperform functions, are designed to work in harmony with [hadley](https://github.com/hadley)'s [testthat](https://github.com/hadley/testthat) package. However, they will work fine with the packages not employing testthat as well. Read on for further explanation.
 
