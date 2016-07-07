@@ -95,6 +95,7 @@ One can use Rperform to obtain the memory usage details of a test-file and the t
 27 72348c84d212abe5860933bd5b2d72c242c2db6e 2015-12-01 11:05:22
 ```
 
+
 -> `mem_compare()` can be used to obtain the memory usage details of a test file and testthat blocks over a specified number of commits. The package [namedCapture](https://github.com/tdhock/namedCapture) is used for demonstration purposes.
 
 ```
@@ -181,13 +182,140 @@ One can use Rperform to obtain the memory usage details of a test-file and the t
 23.6 68e1d1d33bdba36be6ee0e42743d3e7ab870814c 2015-12-01 11:07:36
 ```
 
-*Note*: The values in *'test_name'* correspond to either the file name itself or one of its testthat blocks. Each value in the *'message'* column corresponds to the first few characters of a commit message, i.e. each unique value represents a commit.
+
+**Note:** _The values in *'test_name'* correspond to either the file name itself or one of its testthat blocks. Each value in the *'message'* column corresponds to the first few characters of a commit message, i.e. each unique value represents a commit._
 
 
 *** 
 
 ## Commits across two branches
 
+### Key parameters
+The parameters, *branch1* and *branch2*, can be used to specify the branches which are to be tested. Behind the scenes, Rperform finds the latest commit common to the two branches. For *branch2*, only the latest commit is tested. For *branch1*, all the commits dating back to and including the latest common commits are tested. This performance testing strategy is based on the assumption that *branch1* is to be merge into *branch2*. Or alternatively, that *branch1* is derived from *branch2*. Provided below is a pictorial representation of the situation.
+
+[[images/compare_branches.jpg]]
+
 ### Examples
+
 **Note:** _For each individual commit, three values of a particular metric are measured. Hence, the multiple values for a single commit exist in the dataframes. Many a times the values simply overlap._
 
+-> `compare_brancht()` can be used to compare the runtime details of a test file and testthat blocks across two branches. A modified version of the package [stringr](https://github.com/hadley/stringr) is used for demonstration purposes.
+
+```
+## Warning: Always set the current directory to be the root directory of the package you intend to test.
+
+> setwd("path/to/stringr")
+
+> library(Rperform)
+
+> compare_brancht(test_path = "tests/testthat/test-dup.r", branch1 = "rperform_test", branch2 = "master")
+
+                          test_name          metric_name status  metric_val         message
+1           basic duplication works runtime (in seconds)   pass 0.002635558 Test commit 4 e
+2           basic duplication works runtime (in seconds)   pass 0.002132362 Test commit 4 e
+3           basic duplication works runtime (in seconds)   pass 0.002133985 Test commit 4 e
+4  0 duplicates equals empty string runtime (in seconds)   pass 0.001373857 Test commit 4 e
+5  0 duplicates equals empty string runtime (in seconds)   pass 0.001083645 Test commit 4 e
+6  0 duplicates equals empty string runtime (in seconds)   pass 0.001048471 Test commit 4 e
+7                        test-dup.r runtime (in seconds)   pass 0.037045258 Test commit 4 e
+8                        test-dup.r runtime (in seconds)   pass 0.004454978 Test commit 4 e
+9                        test-dup.r runtime (in seconds)   pass 0.004620363 Test commit 4 e
+10          basic duplication works runtime (in seconds)   pass 0.002710479 Test commit 3 e
+11          basic duplication works runtime (in seconds)   pass 0.002090277 Test commit 3 e
+12          basic duplication works runtime (in seconds)   pass 0.002037836 Test commit 3 e
+13 0 duplicates equals empty string runtime (in seconds)   pass 0.001380925 Test commit 3 e
+14 0 duplicates equals empty string runtime (in seconds)   pass 0.001090150 Test commit 3 e
+15 0 duplicates equals empty string runtime (in seconds)   pass 0.001061177 Test commit 3 e
+16                       test-dup.r runtime (in seconds)   pass 0.004586904 Test commit 3 e
+17                       test-dup.r runtime (in seconds)   pass 0.003845612 Test commit 3 e
+18                       test-dup.r runtime (in seconds)   pass 0.003805290 Test commit 3 e
+19          basic duplication works runtime (in seconds)   pass 0.002636744 Test commit 2 e
+20          basic duplication works runtime (in seconds)   pass 0.002150495 Test commit 2 e
+21          basic duplication works runtime (in seconds)   pass 0.002061330 Test commit 2 e
+22 0 duplicates equals empty string runtime (in seconds)   pass 0.001430191 Test commit 2 e
+23 0 duplicates equals empty string runtime (in seconds)   pass 0.001121196 Test commit 2 e
+24 0 duplicates equals empty string runtime (in seconds)   pass 0.001039320 Test commit 2 e
+25                       test-dup.r runtime (in seconds)   pass 0.004438589 Test commit 2 e
+26                       test-dup.r runtime (in seconds)   pass 0.003817823 Test commit 2 e
+27                       test-dup.r runtime (in seconds)   pass 0.003776008 Test commit 2 e
+28          basic duplication works runtime (in seconds)   pass 0.002704231 Test commit 1 e
+29          basic duplication works runtime (in seconds)   pass 0.002106023 Test commit 1 e
+30          basic duplication works runtime (in seconds)   pass 0.002113326 Test commit 1 e
+31 0 duplicates equals empty string runtime (in seconds)   pass 0.001401971 Test commit 1 e
+32 0 duplicates equals empty string runtime (in seconds)   pass 0.001143783 Test commit 1 e
+33 0 duplicates equals empty string runtime (in seconds)   pass 0.001061584 Test commit 1 e
+34                       test-dup.r runtime (in seconds)   pass 0.004576495 Test commit 1 e
+35                       test-dup.r runtime (in seconds)   pass 0.004419175 Test commit 1 e
+36                       test-dup.r runtime (in seconds)   pass 0.004655363 Test commit 1 e
+37          basic duplication works runtime (in seconds)   pass 0.003092646 Add simplify ar
+38          basic duplication works runtime (in seconds)   pass 0.002137115 Add simplify ar
+39          basic duplication works runtime (in seconds)   pass 0.002087054 Add simplify ar
+40 0 duplicates equals empty string runtime (in seconds)   pass 0.001411082 Add simplify ar
+41 0 duplicates equals empty string runtime (in seconds)   pass 0.001115703 Add simplify ar
+42 0 duplicates equals empty string runtime (in seconds)   pass 0.001090219 Add simplify ar
+43                       test-dup.r runtime (in seconds)   pass 0.004144910 Add simplify ar
+44                       test-dup.r runtime (in seconds)   pass 0.003783626 Add simplify ar
+45                       test-dup.r runtime (in seconds)   pass 0.003781482 Add simplify ar
+                                        sha           date_time        branch
+1  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+2  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+3  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+4  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+5  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+6  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+7  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+8  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+9  3d4e50d70a3f58ea5c092e5cda1b3f1489833ac0 2016-06-04 13:58:20 rperform_test
+10 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+11 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+12 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+13 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+14 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+15 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+16 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+17 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+18 5099650de6f035aae5fe4ca35f33d26bd7c8a982 2016-06-02 17:22:53 rperform_test
+19 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+20 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+21 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+22 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+23 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+24 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+25 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+26 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+27 240aec590ed7c0e6e34099062e6f60818d3928e9 2016-06-02 17:22:34 rperform_test
+28 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+29 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+30 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+31 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+32 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+33 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+34 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+35 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+36 3e82daeb4c06cd6f64c2342778c199e7171788c7 2016-06-02 17:22:19 rperform_test
+37 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+38 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+39 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+40 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+41 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+42 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+43 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+44 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+45 a67f8f06d4c8e8cac98d3361af66cc209b33f446 2015-11-05 07:09:01        master
+```
+
+-> Similarly, `compare_branchm()` can be used to compare the runtime details of a test file and testthat blocks across two branches.
+
+```
+## Warning: Always set the current directory to be the root directory of the package you intend to test.
+
+> setwd("path/to/stringr")
+
+> library(Rperform)
+
+> compare_branchm(test_path = "tests/testthat/test-dup.r", branch1 = "rperform_test", branch2 = "master")
+```
+
+**Note:** _The values in *'test_name'* correspond to either the file name itself or one of its testthat blocks. Each value in the *'message'* column corresponds to the first few characters of a commit message, i.e. each unique value represents a commit._
+
+***
