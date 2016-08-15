@@ -1,5 +1,8 @@
 # Welcome to the Rperform wiki!
 
-### **Check out the [README](https://github.com/da-ta-vinci21/Rperform/blob/master/README.Rmd) for getting started with Rperform.**
+**Check out the [README](https://github.com/da-ta-vinci21/Rperform/blob/master/README.Rmd) for getting started with Rperform.**
 
+### Contents
 
+- [Plotting package metrics with Rperform](https://github.com/analyticalmonk/Rperform/wiki/Plotting-package-metrics-with-Rperform)
+- [Obtaining package performance data using Rperform](https://github.com/analyticalmonk/Rperform/wiki/Obtaining-package-performance-data-using-Rperform)
