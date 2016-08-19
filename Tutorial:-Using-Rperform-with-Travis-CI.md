@@ -112,6 +112,6 @@ git commit -m "Configured Travis CI to run Rperform"
 git push origin master
 ```
 
-- Once the Travis build gets completed, the required performance should get generated at *username.github.io/RperformTestPackage/Rperform*.
+- Once the Travis build gets completed, the required performance plots for files in the directory provided to RPERFORM_COMMAND should get generated at *username.github.io/RperformTestPackage/Rperform*.
 
 ***
