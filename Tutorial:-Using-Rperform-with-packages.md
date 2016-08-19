@@ -4,13 +4,11 @@
 
 ### Setup:
 
-- Fork the dummy package, RperformTestPackage, from [here](https://github.com/analyticalmonk/RperformTestPackage).
+- [Fork](https://help.github.com/articles/fork-a-repo/) the dummy package, RperformTestPackage, from [here](https://github.com/analyticalmonk/RperformTestPackage).
 
 - [Clone](https://help.github.com/articles/cloning-a-repository/) the forked repository on to on your local machine.
 
-- Use an IDE, such as [Rstudio](https://www.rstudio.com/), or a text-editor to view files in the package repo.
-
-- Install the **Rperform** package from Github. Instructions for doing the same using _command line_ or _devtools_ can be found [here](https://github.com/analyticalmonk/rperform/#installation).
+- [Install](https://github.com/analyticalmonk/rperform/#installation) the **Rperform** package.
 
 - You will also need to install the [testthat](https://github.com/hadley/testthat) package for following this tutorial.
 
@@ -18,7 +16,7 @@
 
 ### Obtaining runtime performance:
 
-- Check out [timeCheck.R](https://github.com/analyticalmonk/RperformTestPackage/blob/master/R/timeCheck.R) in R/ and [testTime.R](https://github.com/analyticalmonk/RperformTestPackage/blob/master/tests/testthat/testTime.R) in tests/testtha
+- Look at [timeCheck.R](https://github.com/analyticalmonk/RperformTestPackage/blob/master/R/timeCheck.R) in R/ and [testTime.R](https://github.com/analyticalmonk/RperformTestPackage/blob/master/tests/testthat/testTime.R) in tests/testthat
 
 - timeCheck.R contains function definitions for `justTimeIt()` and `justTimeIt2()`. Each of these functions contains a line where `Sys.sleep(time = *number of seconds to pause*)` is being called. This is the key portion of the code since the number being passed into _Sys.sleep()_ differs across the 8 commits.
 
