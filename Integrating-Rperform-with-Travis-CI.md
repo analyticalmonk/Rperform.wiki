@@ -103,11 +103,12 @@ env:
   - RPERFORM_COMMAND="Rperform::plot_webpage(test_directory = './test_directory', metric = 'time')"
 ```
 
-- Add and commit the changes.
+- Add, commit and push the changes.
 
 ```
 git add .
 git commit -m "Configured Travis CI to run Rperform"
+git push origin master
 ```
 
 ---
