@@ -13,7 +13,7 @@ We can use Rperform with both regular as well as PR (pull request) builds on Tra
 
 ### Generate an encrypted access token:
 
-You will need to generate an access token that will be used to allow you to push a webpage containing Rperform's results to your GitHub repo's gh-page branch. This will be some really long alphanumeric string. You can generate one by going to ```settings -> personal access tokens -> generate new token```. If we are working with a public repo, selecting only the *public_repo* option under scope would do. Other the *repo* option must be selected.
+You will need to generate an access token that will be used to allow you to push a webpage containing Rperform's results to your GitHub repo's gh-page branch. This will be some really long alphanumeric string. You can generate one by going to ```settings -> personal access tokens -> generate new token```. If we are working with a public repo, selecting only the *public_repo* option under scope would do. Otherwise, the *repo* option must be selected.
 
 You will also need to install the travis ruby framework.
 
