@@ -6,7 +6,7 @@
 
 ### Generate an OAuth token:
 
-You will need to generate an OAUTH token on GitHub that will be used to allow you to push back to your GitHub repo. This will be some really long alphanumeric string. You can generate one by going to ```settings -> personal access tokens -> generate new token```. Since we are working with a public repo, selecting only the *public_repo* option under scope would do. Make sure to copy this into a file that is not under version control.
+You will need to generate an access token that will be used to allow you to push a webpage containing Rperform's results to your GitHub repo's gh-page branch. This will be some really long alphanumeric string. You can generate one by going to ```settings -> personal access tokens -> generate new token```. Since we are working with a public repo, selecting only the *public_repo* option under scope would do. Make sure to copy this into a file that is not under version control.
 
 You will also need to install the travis ruby framework.
 
